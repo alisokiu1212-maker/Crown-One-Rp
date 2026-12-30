@@ -1,0 +1,18 @@
+{
+  "assets": [
+    {
+      "id": "replace_with_building_id",
+      "url": "https://REPLACE-WITH-LICENSED-DIRECT-GLB-URL/building.glb",
+      "category": "building",
+      "license": "RECORD_THE_ASSET_LICENSE",
+      "enabled": false
+    },
+    {
+      "id": "replace_with_vehicle_id",
+      "url": "https://REPLACE-WITH-LICENSED-DIRECT-GLB-URL/vehicle.glb",
+      "category": "vehicle",
+      "license": "RECORD_THE_ASSET_LICENSE",
+      "enabled": false
+    }
+  ]
+}

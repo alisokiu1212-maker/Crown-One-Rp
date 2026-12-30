@@ -1,0 +1,41 @@
+name: Process assets and build preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "scripts/**"
+      - "assets.sources.json"
+      - "package.json"
+      - "index.html"
+      - ".github/workflows/**"
+
+permissions:
+  contents: read
+
+jobs:
+  process-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: npm install
+      - name: Process licensed GLB assets
+        run: npm run assets:process
+      - name: Validate generated manifest
+        run: npm run assets:validate
+      - name: Build web preview
+        run: npm run build
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: crown-one-rp-preview
+          path: dist/
+          if-no-files-found: error
